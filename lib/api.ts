@@ -1,0 +1,6 @@
+import type {Customer,CustomerInput} from '@/types/customer';
+export async function getCustomers():Promise<Customer[]>{const r=await fetch('/api/customers',{cache:'no-store'});if(!r.ok)throw new Error('Failed to load customers');return r.json()}
+export async function createCustomer(input:CustomerInput){const r=await fetch('/api/customers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});if(!r.ok)throw new Error((await r.json()).error||'Failed to create customer');return r.json()}
+export async function updateCustomer(id:string,input:CustomerInput){const r=await fetch(`/api/customers/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});if(!r.ok)throw new Error((await r.json()).error||'Failed to update customer');return r.json()}
+export async function deleteCustomer(id:string){const r=await fetch(`/api/customers/${id}`,{method:'DELETE'});if(!r.ok)throw new Error('Failed to delete customer');return r.json()}
+export async function reorderCustomers(ids:string[]){const r=await fetch('/api/customers/reorder',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})});if(!r.ok)throw new Error('Failed to reorder customers');return r.json()}

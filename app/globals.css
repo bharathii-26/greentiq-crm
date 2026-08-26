@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   DARK THEME
+========================= */
+
+:root {
+  --background: 222 47% 7%;
+  --foreground: 210 40% 96%;
+
+  --card: 222 40% 10%;
+  --card-foreground: 210 40% 96%;
+
+  --primary: 217 91% 60%;
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 217 25% 18%;
+  --secondary-foreground: 210 40% 96%;
+
+  --muted: 217 25% 15%;
+  --muted-foreground: 215 20% 65%;
+
+  --accent: 217 25% 18%;
+  --accent-foreground: 210 40% 96%;
+
+  --destructive: 0 72% 55%;
+
+  --border: 217 25% 20%;
+  --input: 217 25% 20%;
+  --ring: 217 91% 60%;
+
+  --radius: 0.65rem;
+}
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+.light {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  --primary: 217 91% 55%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 214 32% 91%;
+  --secondary-foreground: 222 47% 11%;
+
+  --muted: 210 40% 94%;
+  --muted-foreground: 215 16% 45%;
+
+  --accent: 214 32% 91%;
+  --accent-foreground: 222 47% 11%;
+
+  --destructive: 0 72% 51%;
+
+  --border: 214 25% 84%;
+  --input: 214 25% 84%;
+  --ring: 217 91% 55%;
+}
+
+/* =========================
+   BASE
+========================= */
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(
+    circle at top left,
+    #172554 0,
+    #0b1120 32%,
+    #070b14 100%
+  );
+
+  color: hsl(var(--foreground));
+  min-height: 100vh;
+}
+
+/* =========================
+   LIGHT MODE BODY
+========================= */
+
+.light body {
+  background: radial-gradient(
+    circle at top left,
+    #eff6ff 0,
+    #f8fafc 40%,
+    #ffffff 100%
+  );
+
+  color: hsl(var(--foreground));
+}
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* =========================
+   GLASS - DARK
+========================= */
+
+.glass {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* =========================
+   GLASS - LIGHT
+========================= */
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* =========================
+   LIGHT MODE BACKGROUNDS
+========================= */
+
+.light [class*="bg-slate-950"] {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.light [class*="bg-slate-900"] {
+  background-color: #f8fafc !important;
+}
+
+.light [class*="bg-slate-800"] {
+  background-color: #f1f5f9 !important;
+}
+
+.light [class*="bg-slate-700"] {
+  background-color: #e2e8f0 !important;
+}
+
+/* =========================
+   LIGHT MODE TEXT
+========================= */
+
+.light [class*="text-slate-100"] {
+  color: #0f172a !important;
+}
+
+.light [class*="text-slate-200"] {
+  color: #1e293b !important;
+}
+
+.light [class*="text-slate-300"] {
+  color: #334155 !important;
+}
+
+.light [class*="text-slate-400"] {
+  color: #64748b !important;
+}
+
+.light [class*="text-slate-500"] {
+  color: #64748b !important;
+}
+
+.light [class*="text-slate-600"] {
+  color: #475569 !important;
+}
+
+/* =========================
+   LIGHT MODE BORDERS
+========================= */
+
+.light [class*="border-slate"] {
+  border-color: #e2e8f0 !important;
+}
+
+.light [class*="border-white"] {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.light thead {
+  background: #f1f5f9 !important;
+}
+
+.light tbody tr:hover {
+  background: #f8fafc !important;
+}
+
+/* =========================
+   FILTER PANEL
+========================= */
+
+.light aside {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* =========================
+   INPUTS & SELECTS
+========================= */
+
+.light input,
+.light select,
+.light textarea {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.light button {
+  color: #1e293b;
+}
+
+/* Keep primary buttons blue */
+.light button.bg-blue-600,
+.light button.bg-blue-500 {
+  color: #ffffff !important;
+}
+
+/* =========================
+   THEME TRANSITION
+========================= */
+
+body,
+header,
+main,
+section,
+aside,
+button,
+input,
+select,
+textarea,
+.glass {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
